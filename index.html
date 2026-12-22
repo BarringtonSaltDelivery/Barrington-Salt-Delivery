@@ -19,23 +19,37 @@ content="Barrington Salt Delivery provides water softener salt delivery, brine t
 html, body {
     margin: 0;
     padding: 0;
-    background: #ffffff;
+    width: 100%;
+    min-height: 100%;
+    background: #111111;
 }
 
 .website {
     position: relative;
     width: 100%;
-    max-width: 973px;
-    margin: 0 auto;
+    max-width: none;
+    margin: 0;
+    padding: 0;
 }
 
 .website img {
     display: block;
     width: 100%;
     height: auto;
+    border: 0;
 }
 
-/* Functional links positioned over the original artwork */
+/*
+  FUNCTIONAL LINKS
+
+  Transparent clickable areas positioned
+  over the original homepage artwork.
+
+  Percentage positioning keeps the links
+  aligned as the image scales.
+*/
+
+/* MOBILE TEXT SCHEDULING BUTTON */
 
 .schedule-link {
     position: absolute;
@@ -45,7 +59,11 @@ html, body {
     height: 5.5%;
     z-index: 10;
     cursor: pointer;
+    background: transparent;
+    text-decoration: none;
 }
+
+/* BOTTOM PHONE NUMBER */
 
 .phone-link {
     position: absolute;
@@ -55,12 +73,33 @@ html, body {
     height: 6%;
     z-index: 10;
     cursor: pointer;
+    background: transparent;
+    text-decoration: none;
 }
+
+/* KEYBOARD ACCESSIBILITY */
 
 .schedule-link:focus-visible,
 .phone-link:focus-visible {
     outline: 3px solid #ffffff;
     outline-offset: -3px;
+}
+
+/* RESPONSIVE IMAGE */
+
+@media screen and (max-width: 768px) {
+
+    .website {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+    }
+
+    .website img {
+        width: 100%;
+        height: auto;
+    }
+
 }
 
 </style>
@@ -70,7 +109,7 @@ html, body {
 
 <main class="website">
 
-    <!-- EXACT APPROVED HOMEPAGE -->
+    <!-- EXACT APPROVED HOMEPAGE DESIGN -->
 
     <img
         src="barrington-homepage.png"
@@ -89,7 +128,7 @@ html, body {
         aria-label="On your mobile? Tap here to schedule by text message."
     ></a>
 
-    <!-- PHONE NUMBER -->
+    <!-- BOTTOM PHONE NUMBER -->
 
     <a
         class="phone-link"
