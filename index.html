@@ -30,6 +30,9 @@
             --red: #b50909;
             --cream: #f8f3e9;
             --white: #ffffff;
+
+            /* SHARED FONT SIZE FOR BOTH MAIN HEADINGS */
+            --main-heading-size: clamp(30px, 4vw, 52px);
         }
 
         * {
@@ -76,9 +79,11 @@
             gap: 28px;
         }
 
+        /* LOGO DOUBLED IN SIZE */
+
         .logo {
-            width: 172.5px;
-            height: 172.5px;
+            width: 345px;
+            height: 345px;
             object-fit: cover;
             display: block;
             border-radius: 50%;
@@ -89,23 +94,24 @@
 
         .header-divider {
             width: 3px;
-            height: 85px;
+            height: 120px;
             background: var(--red);
             flex-shrink: 0;
         }
 
         .business-name {
             font-family: Impact, "Arial Narrow", sans-serif;
-            font-size: clamp(30px, 4vw, 52px);
+            font-size: var(--main-heading-size);
             font-weight: 900;
             text-transform: uppercase;
             line-height: 0.95;
             letter-spacing: 1px;
+            min-width: 0;
         }
 
         /* =========================
            HERO SECTION
-           FULL UNCROPPED IMAGE
+           FULL UNCROPPED DESKTOP IMAGE
         ========================= */
 
         .hero {
@@ -120,9 +126,10 @@
         }
 
         /*
-           The photograph retains its natural aspect ratio.
-           It is never cropped, stretched, or forced
-           into a fixed-height container.
+           Desktop photograph retains its
+           natural aspect ratio.
+
+           No cropping or stretching.
         */
 
         .hero-image {
@@ -155,12 +162,10 @@
         }
 
         /*
-           Content shares the image's grid area,
-           but remains in normal layout flow.
+           Content shares the image's grid area.
 
-           If the content needs more height,
-           the section expands instead of
-           cropping the photograph.
+           The section can expand if needed
+           without cropping the photograph.
         */
 
         .hero-layout {
@@ -181,15 +186,23 @@
             padding-bottom: 35px;
         }
 
+        /* =========================
+           HERO HEADLINE
+
+           SAME FONT SIZE AS
+           BARRINGTON SALT DELIVERY
+        ========================= */
+
         .hero h1 {
             font-family: Impact, "Arial Narrow", sans-serif;
-            font-size: clamp(42px, 5vw, 70px);
+            font-size: var(--main-heading-size);
+            font-weight: 900;
             line-height: 0.98;
             text-transform: uppercase;
             letter-spacing: 1px;
 
             margin: 0;
-            max-width: 650px;
+            max-width: 900px;
         }
 
         .red-underline {
@@ -457,8 +470,14 @@
                 gap: 20px;
             }
 
-            .hero h1 {
-                font-size: 52px;
+            .header-content {
+                gap: 20px;
+            }
+
+            .logo {
+                width: min(345px, 35vw);
+                height: auto;
+                aspect-ratio: 1 / 1;
             }
 
         }
@@ -468,6 +487,10 @@
         ========================= */
 
         @media (max-width: 650px) {
+
+            :root {
+                --main-heading-size: clamp(23px, 6vw, 27px);
+            }
 
             .container {
                 width: 90%;
@@ -482,8 +505,10 @@
             }
 
             .logo {
-                width: 117px;
-                height: 117px;
+                width: 234px;
+                height: 234px;
+                max-width: 48%;
+                aspect-ratio: 1 / 1;
             }
 
             .header-divider {
@@ -491,11 +516,11 @@
             }
 
             .business-name {
-                font-size: 27px;
+                font-size: var(--main-heading-size);
             }
 
             /*
-               Preserve the existing mobile
+               Preserve existing mobile
                truck photograph presentation.
             */
 
@@ -537,7 +562,8 @@
             }
 
             .hero h1 {
-                font-size: clamp(37px, 9vw, 48px);
+                font-size: var(--main-heading-size);
+                max-width: 100%;
             }
 
             .hero-description {
@@ -628,13 +654,18 @@
 
         @media (max-width: 380px) {
 
+            :root {
+                --main-heading-size: 23px;
+            }
+
             .header-content {
                 gap: 10px;
             }
 
             .logo {
-                width: 100px;
-                height: 100px;
+                width: 200px;
+                height: 200px;
+                max-width: 46%;
             }
 
             .header-divider {
@@ -642,11 +673,11 @@
             }
 
             .business-name {
-                font-size: 23px;
+                font-size: var(--main-heading-size);
             }
 
             .hero h1 {
-                font-size: 35px;
+                font-size: var(--main-heading-size);
             }
 
             .sms-button {
@@ -710,8 +741,10 @@
 
         <div class="container hero-content">
 
+            <!-- UPDATED HEADLINE ORDER -->
+
             <h1>
-                Salt Delivered.
+                Salt Delivered.<br>
                 Soft Water.<br>
                 Zero Heavy Lifting.
             </h1>
