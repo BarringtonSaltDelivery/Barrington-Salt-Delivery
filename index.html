@@ -101,38 +101,31 @@ header {
 
 /* =========================
    HERO SECTION
-   FULL IMAGE ON DESKTOP
+   FULL UNCROPPED DESKTOP IMAGE
 ========================= */
 
 .hero {
     position: relative;
     width: 100%;
-
     background: #000000;
     color: white;
-
-    display: grid;
-    grid-template-areas: "hero";
-
-    overflow: hidden;
 }
 
-/* The image determines the height of the desktop hero.
-   This prevents the top or bottom from being cropped. */
+/* Image maintains original proportions */
 
 .hero-image {
-    grid-area: hero;
     display: block;
     width: 100%;
     height: auto;
-    object-fit: contain;
+    max-width: none;
 }
 
-/* Dark overlay for text readability */
+/* Dark overlay for readability */
 
 .hero::after {
     content: "";
-    grid-area: hero;
+    position: absolute;
+    inset: 0;
     z-index: 1;
     pointer-events: none;
 
@@ -144,17 +137,16 @@ header {
     );
 }
 
-/* Text and button overlay the photograph */
+/* Content overlays photograph */
 
 .hero-layout {
-    grid-area: hero;
+    position: absolute;
+    inset: 0;
     z-index: 2;
 
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-
-    min-height: 490px;
 }
 
 .hero-content {
@@ -263,6 +255,7 @@ header {
     align-items: center;
     justify-content: center;
     gap: 25px;
+
     margin-bottom: 40px;
 }
 
@@ -305,6 +298,7 @@ header {
 
     font-size: 21px;
     font-weight: bold;
+
     margin-bottom: 12px;
 }
 
@@ -473,7 +467,7 @@ header {
         font-size: 27px;
     }
 
-    /* Preserve the original mobile hero appearance */
+    /* Original mobile hero appearance */
 
     .hero {
         display: flex;
@@ -492,6 +486,7 @@ header {
 
         background-size: cover;
         background-position: 57% center;
+        background-repeat: no-repeat;
     }
 
     .hero-image {
@@ -503,6 +498,8 @@ header {
     }
 
     .hero-layout {
+        position: relative;
+        inset: auto;
         min-height: 550px;
     }
 
@@ -634,7 +631,7 @@ header {
 
 <section class="hero">
 
-    <!-- Full photograph displayed without cropping on desktop -->
+    <!-- Full photograph without cropping -->
 
     <img
         src="barrington-truck.jpg"
@@ -664,6 +661,8 @@ header {
 
             <div class="container hero-bottom-content">
 
+                <!-- SMS SCHEDULING -->
+
                 <a
                     class="sms-button"
                     href="sms:+13128411154"
@@ -690,9 +689,11 @@ header {
 
                 </a>
 
+                <!-- UPDATED SERVICE DETAILS -->
+
                 <div class="service-details">
-                    📍 Barrington, IL 60010<br>
-                    ▦ Evenings &amp; weekends available
+                    📍 Servicing 60010<br>
+                    ▦ Evenings and Weekends Delivery Options
                 </div>
 
             </div>
