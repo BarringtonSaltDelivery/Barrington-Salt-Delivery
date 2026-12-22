@@ -1,227 +1,103 @@
-<!DOCTYPE html>  
+<!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BSD - Barrington Salt Delivery</title>
-  <style>
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #000;
-      color: #fff;
-      line-height: 1.6;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    header {
-      text-align: center;
-      padding: 40px 20px;
-      background: #000;
-      border-bottom: 4px solid #c00000;
-    }
+<title>Barrington Salt Delivery | Soft Water. Zero Heavy Lifting.</title>
 
-    /* LOGO — 50% BIGGER (ONLY CHANGE) */
-    header img {
-      max-width: 250px; /* was 200px */
-      width: 50%;       /* was 40% */
-      height: auto;
-      margin-bottom: 20px;
-      display: block;
-      margin-left: auto;
-      margin-right: auto;
-      transition: transform 0.3s ease, opacity 1s ease;
-      cursor: pointer;
-      animation: glowPulse 2.5s infinite alternate, fadeIn 1.5s ease forwards;
-      opacity: 0;
-    }
+<meta name="description"
+content="Barrington Salt Delivery provides water softener salt delivery, brine tank replenishment, and cleanup in Barrington, IL 60010.">
 
-    header img:hover {
-      transform: scale(1.1);
-    }
+<style>
 
-    @keyframes glowPulse {
-      0% { filter: brightness(1); }
-      50% { filter: brightness(1.1); }
-      100% { filter: brightness(1); }
-    }
+* {
+    box-sizing: border-box;
+}
 
-    @keyframes fadeIn {
-      to { opacity: 1; }
-    }
+html, body {
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+}
 
-    h1 {
-      font-size: 2.5rem;
-      margin-bottom: 10px;
-      color: #ffffff;
-      opacity: 0;
-      animation: fadeIn 1.5s ease forwards 0.5s;
-    }
+.website {
+    position: relative;
+    width: 100%;
+    max-width: 973px;
+    margin: 0 auto;
+}
 
-    h2 {
-      color: #c00000;
-      margin-top: 40px;
-    }
+.website img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
 
-    .container {
-      max-width: 900px;
-      margin: auto;
-      padding: 20px;
-    }
+/* Functional links positioned over the original artwork */
 
-    .cta-buttons a {
-      display: inline-block;
-      margin: 10px;
-      padding: 14px 22px;
-      background: #c00000;
-      color: #fff;
-      text-decoration: none;
-      font-size: 1.1rem;
-      border-radius: 8px;
-      transition: all 0.3s ease;
-      animation: buttonGlow 2s infinite alternate, fadeIn 1.5s ease forwards;
-      opacity: 0;
-    }
+.schedule-link {
+    position: absolute;
+    left: 4.5%;
+    top: 44.5%;
+    width: 42%;
+    height: 5.5%;
+    z-index: 10;
+    cursor: pointer;
+}
 
-    .cta-buttons a:hover {
-      background-color: #ff1a1a;
-      transform: translateY(-3px);
-      box-shadow: 0 4px 8px rgba(255,0,0,0.5);
-    }
+.phone-link {
+    position: absolute;
+    left: 56%;
+    top: 92.5%;
+    width: 39%;
+    height: 6%;
+    z-index: 10;
+    cursor: pointer;
+}
 
-    @keyframes buttonGlow {
-      0% { box-shadow: 0 0 5px rgba(255,0,0,0.3); }
-      50% { box-shadow: 0 0 15px rgba(255,0,0,0.5); }
-      100% { box-shadow: 0 0 5px rgba(255,0,0,0.3); }
-    }
+.schedule-link:focus-visible,
+.phone-link:focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: -3px;
+}
 
-    .section {
-      margin: 50px 0;
-      padding: 20px;
-      background: #111;
-      border-radius: 10px;
-      border: 1px solid #333;
-    }
-
-    .section ol li,
-    .section ul li {
-      margin-bottom: 15px;
-      font-size: 1rem;
-      line-height: 1.6;
-      position: relative;
-      padding-left: 30px;
-    }
-
-    .section ol {
-      counter-reset: item;
-      padding-left: 0;
-    }
-
-    .section ol li {
-      list-style: none;
-    }
-
-    .section ol li::before {
-      counter-increment: item;
-      content: counter(item) ".";
-      position: absolute;
-      left: 0;
-      color: #c00000;
-      font-weight: bold;
-      font-size: 1.1rem;
-    }
-
-    .section ul {
-      list-style: none;
-      padding-left: 0;
-    }
-
-    .section ul li::before {
-      content: "•";
-      position: absolute;
-      left: 0;
-      color: #c00000;
-      font-weight: bold;
-      font-size: 1.2rem;
-    }
-
-    .section ul li strong:first-child {
-      color: #fff;
-    }
-
-    footer {
-      text-align: center;
-      padding: 40px 20px;
-      margin-top: 40px;
-      background: #000;
-      border-top: 4px solid #c00000;
-      color: #fff;
-    }
-
-    /* MOBILE STYLES — 25% BIGGER */
-    @media screen and (max-width: 600px) {
-      header img {
-        width: 75%;         /* was 60% */
-        max-width: 281px;  /* was 225px */
-      }
-
-      h1 {
-        font-size: 2rem;
-      }
-    }
-  </style>
+</style>
 </head>
 
 <body>
-  <header>
-    <img src="LOGO 7.png" 
-         alt="Barrington Salt Delivery Logo" 
-         onerror="this.style.display='none';" />
-    <h1>BSD - Barrington Salt Delivery</h1>
-    <p>Water softener salt, delivered and loaded into your brine tank — Simple scheduling. Affordable pricing. Convenient service.</p>
-    <div class="cta-buttons">
-      <a href="sms:+13128411154">On your Mobile? Simply Tap Here, to schedule your next delivery!</a>
-    </div>
-  </header>
 
-  <div class="container">
-    <div class="section">
-      <h2>How It Works</h2>
-      <ol>
-        <li><strong>Text:</strong> Send your name, address, number of bags desired and preferred day or night, for delivery.</li>
-        <li><strong>Deliver:</strong> High-quality, name brand salt, delivered to your home; you choose the type: standard or iron fighter.</li>
-        <li><strong>Replenish:</strong> Your brine tank is refilled by us, for you — straight from our trucks, into your tank.</li>
-        <li><strong>Clean Up:</strong> All packaging is removed, leaving a clean space, a full brine tank and soft water.</li>
-      </ol>
-    </div>
+<main class="website">
 
-    <div class="section">
-      <h2>Why Choose Us</h2>
-      <ul>
-        <li><strong>Text scheduling:</strong> fast, easy & convenient.</li>
-        <li><strong>No more empty tanks, or buying single bags.</strong></li>
-        <li><strong>Skip all the heavy lifting.</strong></li>
-        <li><strong>Evening & weekend service available,</strong> making it convenient for your busy schedule.</li>
-        <li><strong>Your hometown provider servicing 60010.</strong></li>
-      </ul>
-    </div>
+    <!-- EXACT APPROVED HOMEPAGE -->
 
-    <div class="section">
-      <h2>What Customers Say</h2>
-      <p>Brit - "No more carrying 40 lb. bags down the stairs. Mark did everything. Truly, in and out.”</p>
-      <p>Andrea - "The service is really convenient and the water softener is always full now.”</p>
-      <p>Mary - "I texted and Mark was very responsive...a great home service.”</p>
-      <p>Salena - "I really like the evening availability because it fits my schedule. It is one less thing I have to do.”</p>
-    </div>
+    <img
+        src="barrington-homepage.png"
+        alt="Barrington Salt Delivery. Soft Water. Zero Heavy Lifting.
+        Water softener salt delivered and loaded into your brine tank.
+        Serving Barrington, IL 60010."
+        width="973"
+        height="1417"
+    >
 
-    <div class="section" style="text-align:center;">
-      <h2>Let's replenish your tank, with zero hassle!</h2>
-      <p>On a Desktop? Call or Text (312) 841-1154 to schedule your next delivery.</p>
-    </div>
-  </div>
+    <!-- MOBILE TEXT SCHEDULING -->
 
-  <footer>
-    <p>Water Softener Salt Delivery & Brine Tank Replenishments — Barrington, IL (60010)</p>
-    <p>• Text Scheduling • Nights & Weekends Delivery • Accept Cash, Zelle, Paypal & Venmo.</p>
-  </footer>
+    <a
+        class="schedule-link"
+        href="sms:+13128411154"
+        aria-label="On your mobile? Tap here to schedule by text message."
+    ></a>
+
+    <!-- PHONE NUMBER -->
+
+    <a
+        class="phone-link"
+        href="tel:+13128411154"
+        aria-label="Call Barrington Salt Delivery at 312-841-1154."
+    ></a>
+
+</main>
+
 </body>
 </html>
