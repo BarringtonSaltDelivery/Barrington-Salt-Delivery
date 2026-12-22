@@ -31,7 +31,7 @@
             --cream: #f8f3e9;
             --white: #ffffff;
 
-            /* SAME FONT SIZE FOR BOTH HEADINGS */
+            /* SHARED FONT SIZE FOR MAIN HEADINGS */
             --main-heading-size: clamp(30px, 4vw, 52px);
         }
 
@@ -82,13 +82,17 @@
         /* DESKTOP LOGO */
 
         .logo {
+            display: block;
             width: 345px;
             height: 345px;
+            max-width: 100%;
             object-fit: contain;
-            display: block;
-            border-radius: 50%;
             background: #000000;
             flex-shrink: 0;
+
+            /* PREVENT LOGO CLIPPING */
+            border-radius: 0;
+            clip-path: none;
         }
 
         .header-divider {
@@ -123,11 +127,6 @@
             grid-template-columns: minmax(0, 1fr);
             grid-template-areas: "hero";
         }
-
-        /*
-           Desktop photograph retains
-           its natural aspect ratio.
-        */
 
         .hero-image {
             grid-area: hero;
@@ -173,10 +172,7 @@
             padding-bottom: 35px;
         }
 
-        /* =========================
-           HERO HEADLINE
-           MATCHES BUSINESS NAME SIZE
-        ========================= */
+        /* MATCHING HEADLINE SIZE */
 
         .hero h1 {
             font-family: Impact, "Arial Narrow", sans-serif;
@@ -185,7 +181,6 @@
             line-height: 1.05;
             text-transform: uppercase;
             letter-spacing: 1px;
-
             margin: 0;
             max-width: 900px;
         }
@@ -217,7 +212,6 @@
                 transparent,
                 rgba(0,0,0,0.85)
             );
-
             padding: 25px 0;
         }
 
@@ -236,19 +230,14 @@
             display: inline-flex;
             align-items: center;
             gap: 14px;
-
             background: var(--red);
             color: white;
-
             padding: 15px 24px;
             border-radius: 10px;
-
             font-size: 19px;
             font-weight: bold;
             line-height: 1.2;
-
             text-decoration: none;
-
             transition: background 0.2s ease;
         }
 
@@ -265,7 +254,6 @@
         .service-details {
             border-left: 2px solid white;
             padding-left: 25px;
-
             font-size: 16px;
             line-height: 1.9;
         }
@@ -284,7 +272,6 @@
             align-items: center;
             justify-content: center;
             gap: 25px;
-
             margin-bottom: 40px;
         }
 
@@ -317,17 +304,13 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-
             background: var(--red);
             color: white;
-
             width: 40px;
             height: 40px;
             border-radius: 50%;
-
             font-size: 21px;
             font-weight: bold;
-
             margin-bottom: 12px;
         }
 
@@ -478,7 +461,7 @@
         @media (max-width: 650px) {
 
             :root {
-                --main-heading-size: clamp(23px, 6vw, 27px);
+                --main-heading-size: clamp(20px, 5vw, 27px);
             }
 
             .container {
@@ -489,27 +472,40 @@
                 padding: 15px 0;
             }
 
+            /*
+               THREE-COLUMN MOBILE HEADER
+               PREVENTS LOGO CUTOFF
+            */
+
             .header-content {
+                display: grid;
+                grid-template-columns: minmax(0, 110px) 3px minmax(0, 1fr);
+                align-items: center;
+                justify-content: center;
                 gap: 10px;
+                width: 94%;
             }
 
-            /* MOBILE LOGO REDUCED 35% */
-
             .logo {
-                width: 152px;
-                height: 152px;
-                max-width: 42%;
+                display: block;
+                width: 100%;
+                max-width: 110px;
+                height: auto;
+                aspect-ratio: 1 / 1;
                 object-fit: contain;
-                flex-shrink: 0;
+                border-radius: 0;
+                clip-path: none;
             }
 
             .header-divider {
+                width: 3px;
                 height: 65px;
             }
 
             .business-name {
                 font-size: var(--main-heading-size);
                 min-width: 0;
+                overflow-wrap: normal;
             }
 
             /* MOBILE TRUCK IMAGE */
@@ -517,7 +513,6 @@
             .hero {
                 display: flex;
                 flex-direction: column;
-
                 min-height: 550px;
 
                 background-image:
@@ -645,29 +640,25 @@
         @media (max-width: 380px) {
 
             :root {
-                --main-heading-size: 23px;
+                --main-heading-size: 20px;
             }
 
             .header-content {
+                grid-template-columns: minmax(0, 90px) 3px minmax(0, 1fr);
                 gap: 8px;
             }
 
-            /* SMALL MOBILE LOGO REDUCED 35% */
-
             .logo {
-                width: 130px;
-                height: 130px;
-                max-width: 40%;
+                width: 100%;
+                max-width: 90px;
+                height: auto;
             }
 
             .header-divider {
                 height: 55px;
             }
 
-            .business-name {
-                font-size: var(--main-heading-size);
-            }
-
+            .business-name,
             .hero h1 {
                 font-size: var(--main-heading-size);
             }
@@ -1003,4 +994,4 @@
 </footer>
 
 </body>
-</html>
+</html>v
