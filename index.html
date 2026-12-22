@@ -31,7 +31,7 @@
             --cream: #f8f3e9;
             --white: #ffffff;
 
-            /* SHARED FONT SIZE FOR BOTH MAIN HEADINGS */
+            /* SAME FONT SIZE FOR BOTH HEADINGS */
             --main-heading-size: clamp(30px, 4vw, 52px);
         }
 
@@ -79,15 +79,14 @@
             gap: 28px;
         }
 
-        /* LOGO DOUBLED IN SIZE */
+        /* DESKTOP LOGO */
 
         .logo {
             width: 345px;
             height: 345px;
-            object-fit: cover;
+            object-fit: contain;
             display: block;
             border-radius: 50%;
-            clip-path: circle(50% at 50% 50%);
             background: #000000;
             flex-shrink: 0;
         }
@@ -126,10 +125,8 @@
         }
 
         /*
-           Desktop photograph retains its
-           natural aspect ratio.
-
-           No cropping or stretching.
+           Desktop photograph retains
+           its natural aspect ratio.
         */
 
         .hero-image {
@@ -142,10 +139,7 @@
             align-self: start;
         }
 
-        /*
-           Dark overlay for text readability.
-           Does not affect image dimensions.
-        */
+        /* DARK OVERLAY */
 
         .hero::after {
             content: "";
@@ -160,13 +154,6 @@
                 rgba(0,0,0,0.05) 80%
             );
         }
-
-        /*
-           Content shares the image's grid area.
-
-           The section can expand if needed
-           without cropping the photograph.
-        */
 
         .hero-layout {
             grid-area: hero;
@@ -188,21 +175,23 @@
 
         /* =========================
            HERO HEADLINE
-
-           SAME FONT SIZE AS
-           BARRINGTON SALT DELIVERY
+           MATCHES BUSINESS NAME SIZE
         ========================= */
 
         .hero h1 {
             font-family: Impact, "Arial Narrow", sans-serif;
             font-size: var(--main-heading-size);
             font-weight: 900;
-            line-height: 0.98;
+            line-height: 1.05;
             text-transform: uppercase;
             letter-spacing: 1px;
 
             margin: 0;
             max-width: 900px;
+        }
+
+        .hero h1 span {
+            display: block;
         }
 
         .red-underline {
@@ -501,14 +490,17 @@
             }
 
             .header-content {
-                gap: 15px;
+                gap: 10px;
             }
 
+            /* MOBILE LOGO REDUCED 35% */
+
             .logo {
-                width: 234px;
-                height: 234px;
-                max-width: 48%;
-                aspect-ratio: 1 / 1;
+                width: 152px;
+                height: 152px;
+                max-width: 42%;
+                object-fit: contain;
+                flex-shrink: 0;
             }
 
             .header-divider {
@@ -517,12 +509,10 @@
 
             .business-name {
                 font-size: var(--main-heading-size);
+                min-width: 0;
             }
 
-            /*
-               Preserve existing mobile
-               truck photograph presentation.
-            */
+            /* MOBILE TRUCK IMAGE */
 
             .hero {
                 display: flex;
@@ -659,13 +649,15 @@
             }
 
             .header-content {
-                gap: 10px;
+                gap: 8px;
             }
 
+            /* SMALL MOBILE LOGO REDUCED 35% */
+
             .logo {
-                width: 200px;
-                height: 200px;
-                max-width: 46%;
+                width: 130px;
+                height: 130px;
+                max-width: 40%;
             }
 
             .header-divider {
@@ -729,7 +721,7 @@
 
 <section class="hero">
 
-    <!-- Full desktop photograph -->
+    <!-- FULL DESKTOP PHOTOGRAPH -->
 
     <img
         src="barrington-truck.jpg"
@@ -741,12 +733,12 @@
 
         <div class="container hero-content">
 
-            <!-- UPDATED HEADLINE ORDER -->
+            <!-- CORRECT HEADLINE ORDER -->
 
             <h1>
-                Salt Delivered.<br>
-                Soft Water.<br>
-                Zero Heavy Lifting.
+                <span>Salt Delivered.</span>
+                <span>Soft Water.</span>
+                <span>Zero Heavy Lifting.</span>
             </h1>
 
             <div class="red-underline"></div>
