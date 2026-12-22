@@ -15,7 +15,7 @@ Barrington Salt Delivery | Soft Water. Zero Heavy Lifting.
 <meta name="description"
 content="Barrington Salt Delivery provides convenient water softener salt delivery, brine tank replenishment, and cleanup in Barrington, IL 60010.">
 
-<meta name="theme-color" content="#111111">
+<meta name="theme-color" content="#000000">
 
 <style>
 
@@ -24,7 +24,7 @@ content="Barrington Salt Delivery provides convenient water softener salt delive
 ========================= */
 
 :root {
-    --black: #111111;
+    --black: #000000;
     --red: #b50909;
     --cream: #f8f3e9;
     --white: #ffffff;
@@ -75,15 +75,19 @@ header {
 }
 
 .logo {
-    width: 115px;
-    height: auto;
-    object-fit: contain;
+    width: 172.5px;
+    height: 172.5px;
+    object-fit: cover;
+    display: block;
+    border-radius: 50%;
+    flex-shrink: 0;
 }
 
 .header-divider {
     width: 3px;
     height: 85px;
     background: var(--red);
+    flex-shrink: 0;
 }
 
 .business-name {
@@ -434,7 +438,8 @@ header {
     }
 
     .logo {
-        width: 78px;
+        width: 117px;
+        height: 117px;
     }
 
     .header-divider {
